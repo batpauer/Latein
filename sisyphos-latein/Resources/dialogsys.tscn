@@ -1,0 +1,204 @@
+[gd_scene format=3 uid="uid://d4k372qtny0fn"]
+
+[ext_resource type="Script" uid="uid://bwn26bn16mfhm" path="res://dialog_system.gd" id="1_x3u55"]
+[ext_resource type="FontFile" uid="uid://cnbiflflqgjqd" path="res://Resources/Assets/Fonts/Trykker-Regular.ttf" id="2_uwtbf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xt0jg"]
+bg_color = Color(0, 0, 0, 0.3764706)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.3764706)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_quokj"]
+font = ExtResource("2_uwtbf")
+font_size = 8
+font_color = Color(1, 1, 1, 0.3764706)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_quokj"]
+bg_color = Color(0, 0, 0, 0.3764706)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.3764706)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gn7cj"]
+bg_color = Color(0, 0, 0, 0.3764706)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxpbi"]
+bg_color = Color(0, 0, 0, 0.3764706)
+border_color = Color(18.892157, 18.892157, 18.892157, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_su7tb"]
+bg_color = Color(0, 0, 0, 0.3764706)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.3764706)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eaxwd"]
+bg_color = Color(0, 0, 0, 0.3764706)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a33ws"]
+bg_color = Color(0, 0, 0, 0.3764706)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="DialogSystem" type="Control" unique_id=650528461]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+script = ExtResource("1_x3u55")
+metadata/_edit_use_anchors_ = true
+
+[node name="Background" type="Panel" parent="." unique_id=1769188241]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = 24.0
+offset_right = 160.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xt0jg")
+
+[node name="Name" type="Label" parent="Background" unique_id=1545908230]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.015625
+anchor_top = 0.06944445
+anchor_right = 0.140625
+anchor_bottom = 0.3888889
+offset_right = 211.0
+offset_bottom = -12.0
+grow_horizontal = 2
+text = "NAME"
+label_settings = SubResource("LabelSettings_quokj")
+
+[node name="Dialog" type="RichTextLabel" parent="Background" unique_id=628782732]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.015625
+anchor_top = 0.2777778
+anchor_right = 0.984375
+anchor_bottom = 0.9027778
+theme_override_fonts/normal_font = ExtResource("2_uwtbf")
+theme_override_font_sizes/normal_font_size = 7
+bbcode_enabled = true
+text = "Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Test Text, Text, Test Text, Test Text,"
+tab_size = 0
+visible_characters = 0
+visible_characters_behavior = 2
+visible_ratio = 0.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Answer1" type="Button" parent="Background" unique_id=257184880]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -152.0
+offset_top = 128.0
+offset_right = -8.0
+offset_bottom = 152.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_uwtbf")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = SubResource("StyleBoxFlat_quokj")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gn7cj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qxpbi")
+text = "### N ###"
+clip_text = true
+
+[node name="Answer2" type="Button" parent="Background" unique_id=496783478]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 128.0
+offset_right = 152.0
+offset_bottom = 152.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_uwtbf")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = SubResource("StyleBoxFlat_su7tb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_eaxwd")
+theme_override_styles/hover = SubResource("StyleBoxFlat_a33ws")
+text = "### Y ###"
+autowrap_trim_flags = 0
+clip_text = true
+
+[node name="Weiter" type="Button" parent="Background" unique_id=933671900]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -48.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_uwtbf")
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = SubResource("StyleBoxFlat_su7tb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_eaxwd")
+theme_override_styles/hover = SubResource("StyleBoxFlat_a33ws")
+text = "➜"
+autowrap_trim_flags = 0
+clip_text = true
+
+[connection signal="pressed" from="Background/Answer1" to="." method="_on_answer_1_pressed"]
+[connection signal="pressed" from="Background/Answer2" to="." method="_on_answer_2_pressed"]
+[connection signal="pressed" from="Background/Weiter" to="." method="_on_weiter_pressed"]

@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://tnigfe867n4r"]
+
+[ext_resource type="Script" uid="uid://blm084okkr8i5" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://pe23kgn7f8ns" path="res://character.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://dxpswmgikyf2q" path="res://dialog_system.tscn" id="2_0xm2m"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
+
+[sub_resource type="Environment" id="Environment_ig7tw"]
+background_mode = 1
+background_color = Color(0.69041705, 0.7934268, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+transparency = 1
+albedo_color = Color(1, 0, 0, 0.22745098)
+
+[sub_resource type="BoxMesh" id="BoxMesh_h2yge"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1bvp3"]
+
+[node name="Main" type="Node3D" unique_id=1487299050]
+script = ExtResource("1_h2yge")
+
+[node name="DialogSystem" type="Node3D" parent="." unique_id=1169412582]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1468421400]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.7071068, 0, -0.7071068, 0.70710677, 0, 4, 5)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1144901137]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_7dm0k")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=2102220962]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1452948793]
+transform = Transform3D(0.99999976, 0, 0, 0, 1, 0, 0, 0, 0.99999976, 0, 0, 0)
+shape = SubResource("BoxShape3D_ig7tw")
+
+[node name="CharacterBody3D" parent="." unique_id=792015058 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2043546315]
+environment = SubResource("Environment_ig7tw")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1590915766]
+transform = Transform3D(0.9659259, -1.13133405e-08, 0.25881907, -0.25881907, -4.222196e-08, 0.9659258, 0, -1, -4.371139e-08, 7, 5, 0)
+
+[node name="DialogSystem2" parent="." unique_id=650528461 instance=ExtResource("2_0xm2m")]
+
+[node name="dialog1" type="MeshInstance3D" parent="." unique_id=1054817324]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 4, 2, -4)
+material_override = SubResource("StandardMaterial3D_0xm2m")
+mesh = SubResource("BoxMesh_h2yge")
+
+[node name="Dialog1" type="Area3D" parent="dialog1" unique_id=973019983]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="dialog1/Dialog1" unique_id=1572475177]
+shape = SubResource("BoxShape3D_1bvp3")
+
+[node name="dialog2" type="MeshInstance3D" parent="." unique_id=1598998448]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 4, 2, 4)
+material_override = SubResource("StandardMaterial3D_0xm2m")
+mesh = SubResource("BoxMesh_h2yge")
+
+[node name="Dialog2" type="Area3D" parent="dialog2" unique_id=1762213258]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="dialog2/Dialog2" unique_id=1954990744]
+shape = SubResource("BoxShape3D_1bvp3")
+
+[node name="dialog3" type="MeshInstance3D" parent="." unique_id=1644855760]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -4, 2, 4)
+material_override = SubResource("StandardMaterial3D_0xm2m")
+mesh = SubResource("BoxMesh_h2yge")
+
+[node name="Dialog3" type="Area3D" parent="dialog3" unique_id=664564848]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="dialog3/Dialog3" unique_id=1184970056]
+shape = SubResource("BoxShape3D_1bvp3")
+
+[connection signal="body_entered" from="dialog1/Dialog1" to="." method="_on_dialog_1_body_entered"]
+[connection signal="body_entered" from="dialog1/Dialog1" to="DialogSystem2" method="_on_dialog_1_body_entered"]
+[connection signal="body_entered" from="dialog2/Dialog2" to="DialogSystem2" method="_on_dialog_2_body_entered"]
+[connection signal="body_entered" from="dialog3/Dialog3" to="DialogSystem2" method="_on_dialog_3_body_entered"]
